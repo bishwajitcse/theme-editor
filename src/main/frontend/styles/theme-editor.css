@@ -1,0 +1,119 @@
+/*
+ * theme-editor.css
+ * Global styles for the Color Theme Editor.
+ * Applied via @CssImport in Vaadin views or through the Vaadin Lumo theme.
+ */
+
+/* ─── Token design ─────────────────────────────────────────────────────────── */
+
+:root {
+    /* Active-theme tokens — overwritten at runtime via JS injection */
+    --c-primary:        #1a2540;
+    --c-menu-text:      #c9d2e3;
+    --c-menu-sel-bg:    #27324f;
+    --c-menu-sel-text:  #ffffff;
+    --c-accent:         #f5b333;
+    --c-accent-text:    #2a1f04;
+    --c-danger:         #e54848;
+    --c-danger-text:    #ffffff;
+
+    /* Neutral surface tokens — stable across themes */
+    --c-bg:         #f6f7fa;
+    --c-surface:    #ffffff;
+    --c-ink:        #1a1f2e;
+    --c-ink-2:      #4a5468;
+    --c-ink-3:      #8590a5;
+    --c-border:     #e4e7ee;
+    --c-border-2:   #eef0f4;
+    --c-focus:      #4a86ff;
+}
+
+/* ─── Base reset ────────────────────────────────────────────────────────────── */
+
+.theme-editor-root,
+.theme-editor-root * {
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* ─── Scrollbars ────────────────────────────────────────────────────────────── */
+
+.theme-editor-root ::-webkit-scrollbar          { width: 10px; height: 10px; }
+.theme-editor-root ::-webkit-scrollbar-track    { background: transparent; }
+.theme-editor-root ::-webkit-scrollbar-thumb    {
+    background: #d4d8e0;
+    border-radius: 10px;
+    border: 2px solid var(--c-bg);
+}
+.theme-editor-root ::-webkit-scrollbar-thumb:hover { background: #b8bdc8; }
+
+/* ─── Theme cards grid ──────────────────────────────────────────────────────── */
+
+.theme-card {
+    transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.theme-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(15,23,42,0.10) !important;
+}
+
+.card-mini-preview {
+    transition: opacity 120ms;
+}
+.card-mini-preview:hover { opacity: 0.92; }
+
+.card-menu-btn:hover {
+    background: #f0f2f6 !important;
+}
+
+.create-card {
+    transition: border-color 120ms, color 120ms;
+}
+
+/* ─── Token rows ────────────────────────────────────────────────────────────── */
+
+.token-row {
+    transition: background 80ms;
+}
+
+/* ─── Color picker ──────────────────────────────────────────────────────────── */
+
+color-swatch-trigger {
+    display: inline-block;
+    position: relative;
+}
+
+/* ─── Form preview scrollbar ────────────────────────────────────────────────── */
+
+.preview-scroll::-webkit-scrollbar          { width: 8px; }
+.preview-scroll::-webkit-scrollbar-track    { background: transparent; }
+.preview-scroll::-webkit-scrollbar-thumb    {
+    background: #d4d8e0;
+    border-radius: 8px;
+    border: 2px solid #f6f7fa;
+}
+
+/* ─── Contrast checker ──────────────────────────────────────────────────────── */
+
+.contrast-row + .contrast-row {
+    border-top: 1px solid #eef0f4;
+}
+
+/* ─── Vaadin button overrides ───────────────────────────────────────────────── */
+
+.primary-btn {
+    background: var(--c-accent) !important;
+    color: var(--c-accent-text) !important;
+    border: none !important;
+    font-weight: 600 !important;
+    transition: filter 120ms;
+}
+.primary-btn:hover { filter: brightness(0.92); }
+
+/* ─── Notifications ─────────────────────────────────────────────────────────── */
+
+vaadin-notification-card {
+    font-family: 'Inter', sans-serif;
+}
